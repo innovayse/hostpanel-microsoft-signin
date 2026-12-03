@@ -1,0 +1,62 @@
+{
+  "manifestVersion": 2,
+  "id": "microsoft-signin",
+  "name": "Sign in with Microsoft",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Lets clients sign in to Hostpanel with a work, school or personal Microsoft account through Microsoft Entra ID (OpenID Connect with PKCE).",
+  "type": "App",
+  "capabilities": ["signIn"],
+  "category": "Authentication",
+  "color": "#0078D4",
+  "tags": ["sign-in", "microsoft", "entra-id", "oidc", "sso"],
+  "icon": "assets/icon.png",
+  "entryPoint": "Innovayse.Hostpanel.Plugins.MicrosoftSignIn.Application.MicrosoftSignInPlugin",
+  "sdkVersion": "1.0",
+  "license": "Proprietary",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-microsoft-signin#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-microsoft-signin/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Authentication",
+  "settings": [
+    { "key": "tenant", "label": "setting.tenant", "type": "text", "required": true, "default": "common", "description": "setting.tenant.help", "placeholder": "common" },
+    { "key": "client_id", "label": "setting.clientId", "type": "text", "required": true, "description": "setting.clientId.help", "placeholder": "00001111-aaaa-2222-bbbb-3333cccc4444" },
+    { "key": "client_secret", "label": "setting.clientSecret", "type": "secret", "required": true, "description": "setting.clientSecret.help" },
+    { "key": "allowed_tenants", "label": "setting.allowedTenants", "type": "text", "required": false, "description": "setting.allowedTenants.help", "placeholder": "aaaabbbb-0000-cccc-1111-dddd2222eeee" }
+  ],
+  "locales": {
+    "en": {
+      "setting.tenant": "Tenant",
+      "setting.tenant.help": "Who may sign in: your directory's tenant id or verified domain (only its accounts), organizations (work or school accounts of any directory), consumers (personal Microsoft accounts) or common (both). It must agree with the supported account types of the app registration.",
+      "setting.clientId": "Application (client) id",
+      "setting.clientId.help": "The Application (client) ID from the app registration's Overview page in the Microsoft Entra admin center.",
+      "setting.clientSecret": "Client secret",
+      "setting.clientSecret.help": "The Value of a client secret of the app registration (Certificates & secrets). Stored encrypted and never shown again or written to a log. Renew it before it expires.",
+      "setting.allowedTenants": "Allowed tenants",
+      "setting.allowedTenants.help": "Optional. Tenant ids allowed to sign in, separated by commas. Blank allows every tenant the tenant setting allows."
+    },
+    "ru": {
+      "setting.tenant": "Клиент (tenant)",
+      "setting.tenant.help": "Кто может входить: идентификатор или подтверждённый домен вашего каталога (только его учётные записи), organizations (рабочие или учебные учётные записи любого каталога), consumers (личные учётные записи Microsoft) или common (и те, и другие). Должно совпадать с поддерживаемыми типами учётных записей регистрации приложения.",
+      "setting.clientId": "Идентификатор приложения (клиента)",
+      "setting.clientId.help": "Application (client) ID со страницы «Обзор» регистрации приложения в центре администрирования Microsoft Entra.",
+      "setting.clientSecret": "Секрет клиента",
+      "setting.clientSecret.help": "Значение (Value) секрета клиента регистрации приложения («Сертификаты и секреты»). Хранится в зашифрованном виде, больше не показывается и не пишется в журнал. Обновите его до истечения срока.",
+      "setting.allowedTenants": "Разрешённые клиенты (tenants)",
+      "setting.allowedTenants.help": "Необязательно. Идентификаторы клиентов (tenant id), которым разрешён вход, через запятую. Пусто: разрешены все, кого допускает настройка клиента."
+    },
+    "hy": {
+      "setting.tenant": "Վարձակալ (tenant)",
+      "setting.tenant.help": "Ով կարող է մուտք գործել՝ ձեր գրացուցակի tenant id-ն կամ հաստատված դոմենը (միայն նրա հաշիվները), organizations (ցանկացած գրացուցակի աշխատանքային կամ ուսումնական հաշիվներ), consumers (անձնական Microsoft հաշիվներ) կամ common (երկուսն էլ)։ Պետք է համապատասխանի հավելվածի գրանցման աջակցվող հաշիվների տեսակներին։",
+      "setting.clientId": "Հավելվածի (client) id",
+      "setting.clientId.help": "Application (client) ID-ն՝ Microsoft Entra ադմին կենտրոնում հավելվածի գրանցման Overview էջից։",
+      "setting.clientSecret": "Client secret",
+      "setting.clientSecret.help": "Հավելվածի գրանցման client secret-ի Value-ն (Certificates & secrets)։ Պահվում է գաղտնագրված, այլևս չի ցուցադրվում և չի գրվում մատյանում։ Թարմացրեք այն մինչև ժամկետի ավարտը։",
+      "setting.allowedTenants": "Թույլատրված վարձակալներ",
+      "setting.allowedTenants.help": "Ոչ պարտադիր։ Մուտքի թույլտվություն ունեցող tenant id-ները՝ ստորակետով բաժանված։ Դատարկ դեպքում թույլատրված են բոլորը, ում թույլ է տալիս վարձակալի կարգավորումը։"
+    }
+  }
+}
