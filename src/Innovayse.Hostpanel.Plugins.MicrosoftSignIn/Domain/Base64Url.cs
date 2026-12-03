@@ -4,13 +4,13 @@ namespace Innovayse.Hostpanel.Plugins.MicrosoftSignIn.Domain;
 public static class Base64Url
 {
     /// <summary>Decodes a base64url text.</summary>
-    /// <param name="text">The text, without padding.</param>
+    /// <param name="text">The text, without padding; the standard alphabet (<c>+</c> and <c>/</c>) is refused.</param>
     /// <param name="bytes">The decoded bytes, or an empty array when the text is not base64url.</param>
     /// <returns><see langword="true"/> when the text decoded.</returns>
     public static bool TryDecode(string? text, out byte[] bytes)
     {
         bytes = [];
-        if (string.IsNullOrEmpty(text) || text.Contains('=', StringComparison.Ordinal) || text.Length % 4 == 1)
+        if (string.IsNullOrEmpty(text) || text.AsSpan().IndexOfAny('=', '+', '/') >= 0 || text.Length % 4 == 1)
         {
             return false;
         }
